@@ -1,0 +1,130 @@
+استخدام GitHub كقاعدة بيانات هو حل ذكي ومجاني تماماً لاستضافة موقعك الشخصي (على GitHub Pages مثلاً) دون الحاجة لسيرفر خارجي مدفوع.
+تتم هذه الطريقة عبر تخزين بياناتك في ملف JSON داخل مستودع GitHub، ثم جلبها ديناميكياً باستخدام JavaScript (Fetch API)، بالإضافة إلى استخدام GitHub Issues لاستقبال رسائل نموذج التواصل.
+1. إنشاء ملف قاعدة البيانات (data.json)
+أنشئ ملفاً باسم data.json في نفس مجلد موقعك على GitHub وضع فيه بياناتك بهذا الشكل:
+{
+  "profile": {
+    "full_name": "أحمد المنصور",
+    "job_title": "Full-Stack Software Engineer",
+    "bio": "مطور برمجيات شغوف ببناء تطبيقات الويب الحديثة والأنظمة السحابية عالية الأداء.",
+    "avatar_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+    "years_of_experience": "+5 سنوات",
+    "is_available": true,
+    "socials": {
+      "github": "https://github.com/username",
+      "linkedin": "https://linkedin.com/in/username",
+      "twitter": "https://x.com/username",
+      "email": "hello@example.com"
+    }
+  },
+  "skills": [
+    { "name": "JavaScript", "icon": "fab fa-js", "color": "text-yellow-400" },
+    { "name": "React / Next.js", "icon": "fab fa-react", "color": "text-sky-400" },
+    { "name": "Node.js", "icon": "fab fa-node-js", "color": "text-emerald-500" },
+    { "name": "Python", "icon": "fab fa-python", "color": "text-blue-400" },
+    { "name": "PostgreSQL", "icon": "fas fa-database", "color": "text-indigo-400" },
+    { "name": "Docker & Git", "icon": "fab fa-docker", "color": "text-cyan-400" }
+  ],
+  "projects": [
+    {
+      "title": "منصة تحليلات التجارة الإلكترونية",
+      "description": "لوحة تحكم تفاعلية لمتابعة المبيعات والمخزون في الوقت الفعلي مع تقارير ذكية.",
+      "icon": "fas fa-chart-line",
+      "icon_color": "text-primary/80",
+      "bg_gradient": "from-sky-900/40",
+      "technologies": ["Next.js", "Tailwind", "PostgreSQL"],
+      "live_url": "https://example.com",
+      "repo_url": "https://github.com/username/project1"
+    },
+    {
+      "title": "مساعد خدمة العملاء الذكي",
+      "description": "نظام دردشة آلي مدعوم بالذكاء الاصطناعي للرد الفوري على استفسارات العملاء باللغة العربية.",
+      "icon": "fas fa-robot",
+      "icon_color": "text-secondary/80",
+      "bg_gradient": "from-indigo-900/40",
+      "technologies": ["Python", "FastAPI", "React"],
+      "live_url": "https://example.com",
+      "repo_url": "https://github.com/username/project2"
+    }
+  ]
+}
+
+2. كود JavaScript لجلب البيانات من GitHub وعرضها في الصفحة
+أضف هذا الكود قبل إغلاق وسم </body> في ملف index.html (مع إعطاء id="skills-grid" لحاوية المهارات و id="projects-grid" لحاوية المشاريع):
+<script>
+  // رابط الملف الخام (Raw) من مستودعك على GitHub
+  // استبدل USERNAME و REPO_NAME باسم حسابك واسم المستودع
+  const GITHUB_DB_URL = 'https://raw.githubusercontent.com/USERNAME/REPO_NAME/main/data.json';
+
+  async function loadPortfolioData() {
+    try {
+      const response = await fetch(GITHUB_DB_URL);
+      const data = await response.json();
+
+      // 1. تعبئة المهارات تلقائياً
+      const skillsContainer = document.getElementById('skills-grid');
+      if (skillsContainer && data.skills) {
+        skillsContainer.innerHTML = data.skills.map(skill => `
+          <div class="p-5 rounded-2xl bg-card border border-slate-800 hover:border-primary/50 transition group">
+            <i class="${skill.icon} text-3xl ${skill.color} mb-3 group-hover:scale-110 transition"></i>
+            <h3 class="font-mono text-sm font-semibold">${skill.name}</h3>
+          </div>
+        `).join('');
+      }
+
+      // 2. تعبئة المشاريع تلقائياً
+      const projectsContainer = document.getElementById('projects-grid');
+      if (projectsContainer && data.projects) {
+        projectsContainer.innerHTML = data.projects.map(project => `
+          <div class="rounded-2xl bg-card border border-slate-800 overflow-hidden hover:border-primary/40 transition flex flex-col">
+            <div class="h-44 bg-gradient-to-br ${project.bg_gradient} to-slate-900 flex items-center justify-center border-b border-slate-800">
+              <i class="${project.icon} text-5xl ${project.icon_color}"></i>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-xl font-bold mb-2">${project.title}</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">${project.description}</p>
+              </div>
+              <div class="pt-2">
+                <div class="flex flex-wrap gap-2 mb-4 font-mono text-xs">
+                  ${project.technologies.map(tech => `<span class="px-2.5 py-1 rounded bg-slate-800 text-primary">${tech}</span>`).join('')}
+                </div>
+                <div class="flex items-center gap-4 text-sm font-semibold">
+                  <a href="${project.live_url}" target="_blank" class="text-primary hover:underline"><i class="fas fa-external-link-alt ml-1"></i>معاينة حية</a>
+                  <a href="${project.repo_url}" target="_blank" class="text-slate-400 hover:text-white"><i class="fab fa-github ml-1"></i>الكود المصدري</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    } catch (error) {
+      console.error('خطأ في جلب البيانات من GitHub:', error);
+    }
+  }
+
+  // تشغيل الدالة عند فتح الصفحة
+  loadPortfolioData();
+</script>
+
+3. استقبال رسائل الزوار عبر GitHub Issues (بدون سيرفر)
+لأن ملفات JSON على GitHub للقراءة فقط للزوار، يمكنك تحويل رسائل نموذج التواصل إلى GitHub Issue في مستودعك بنقرة واحدة عبر تعديل دالة الإرسال في النموذج:
+function sendToGitHubIssues(event) {
+  event.preventDefault();
+  const name = document.getElementById('sender-name').value;
+  const email = document.getElementById('sender-email').value;
+  const message = document.getElementById('sender-msg').value;
+
+  const repoOwner = 'USERNAME'; // اسم حسابك
+  const repoName = 'REPO_NAME'; // اسم المستودع
+  const title = encodeURIComponent(`رسالة جديدة من: ${name}`);
+  const body = encodeURIComponent(`**الاسم:** ${name}\n**البريد:** ${email}\n\n**الرسالة:**\n${message}`);
+
+  // يفتح صفحة إنشاء تذكرة في مستودعك معبأة بالبيانات جاهزة للإرسال
+  window.open(`https://github.com/${repoOwner}/${repoName}/issues/new?title=${title}&body=${body}`, '_blank');
+}
+
+ميزة هذه الطريقة:
+ * تحديث فوري: كلما أضفت مشروعاً جديداً، عدّل ملف data.json مباشرة من متصفحك داخل GitHub وسيظهر في موقعك تلقائياً دون لمس كود HTML.
+ * استضافة مجانية 100%: ارفع الملفين (index.html و data.json) إلى مستودع عام على GitHub وفعّل GitHub Pages من إعدادات المستودع (Settings > Pages) ليصبح موقعك متاحاً على الإنترنت فوراً.
+هل تريد أن أدمج لك كود HTML الكامل مع هذا التحديث جاهزاً للرفع مباشرة؟
