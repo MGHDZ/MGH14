@@ -1,0 +1,46 @@
+{
+  "profile": {
+    "full_name": "أحمد المنصور",
+    "job_title": "Full-Stack Software Engineer",
+    "bio": "مطور برمجيات شغوف ببناء تطبيقات الويب الحديثة والأنظمة السحابية عالية الأداء.",
+    "avatar_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+    "years_of_experience": "+5 سنوات",
+    "is_available": true,
+    "socials": {
+      "github": "https://github.com/username",
+      "linkedin": "https://linkedin.com/in/username",
+      "twitter": "https://x.com/username",
+      "email": "hello@example.com"
+    }
+  },
+  "skills": [
+    { "name": "JavaScript", "icon": "fab fa-js", "color": "text-yellow-400" },
+    { "name": "React / Next.js", "icon": "fab fa-react", "color": "text-sky-400" },
+    { "name": "Node.js", "icon": "fab fa-node-js", "color": "text-emerald-500" },
+    { "name": "Python", "icon": "fab fa-python", "color": "text-blue-400" },
+    { "name": "PostgreSQL", "icon": "fas fa-database", "color": "text-indigo-400" },
+    { "name": "Docker & Git", "icon": "fab fa-docker", "color": "text-cyan-400" }
+  ],
+  "projects": [
+    {
+      "title": "منصة تحليلات التجارة الإلكترونية",
+      "description": "لوحة تحكم تفاعلية لمتابعة المبيعات والمخزون في الوقت الفعلي مع تقارير ذكية.",
+      "icon": "fas fa-chart-line",
+      "icon_color": "text-primary/80",
+      "bg_gradient": "from-sky-900/40",
+      "technologies": ["Next.js", "Tailwind", "PostgreSQL"],
+      "live_url": "https://example.com",
+      "repo_url": "https://github.com/username/project1"
+    },
+    {
+      "title": "مساعد خدمة العملاء الذكي",
+      "description": "نظام دردشة آلي مدعوم بالذكاء الاصطناعي للرد الفوري على استفسارات العملاء باللغة العربية.",
+      "icon": "fas fa-robot",
+      "icon_color": "text-secondary/80",
+      "bg_gradient": "from-indigo-900/40",
+      "technologies": ["Python", "FastAPI", "React"],
+      "live_url": "https://example.com",
+      "repo_url": "https://github.com/username/project2"
+    }
+  ]
+}
